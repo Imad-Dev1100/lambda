@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Resources:
+
+  DemoLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: demo-lambda-role
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  DemoLambda:
+
+    Type: AWS::Lambda::Function
+
+    Properties:
+      FunctionName: demo-devops-lambda
+      Runtime: python3.9
+      Handler: lambda_function.lambda_handler
+      Role: !GetAtt DemoLambdaRole.Arn
+      Code:
+        S3Bucket: devops-cicd-artifacts-123
+        S3Key: function.zip
